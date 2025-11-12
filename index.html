@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Fee Payment System</title>
+    <link rel="icon" href="https://raw.githubusercontent.com/Runarok/GenAI-plus/main/GenAI-plus.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Authentication Pages -->
+    <div id="authContainer" class="auth-container">
+        <!-- Login Page -->
+        <div id="loginPage" class="auth-page active">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Fee Payment System</h1>
+                    <p>Login to your account</p>
+                </div>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <p class="auth-link">Don't have an account? <a href="#" id="toSignupBtn">Sign up</a></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signupPage" class="auth-page">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>Fee Payment System</h1>
+                    <p>Create your account</p>
+                </div>
+                <form id="signupForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupRole">Role</label>
+                        <select id="signupRole" required>
+                            <option value="">Select your role</option>
+                            <option value="admin">Admin</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="rollNumberGroup" style="display: none;">
+                        <label for="signupRollNumber">Roll Number</label>
+                        <input type="text" id="signupRollNumber" placeholder="Enter your roll number">
+                    </div>
+                    <div class="form-group" id="classGroup" style="display: none;">
+                        <label for="signupClass">Class</label>
+                        <input type="text" id="signupClass" placeholder="Enter your class">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required placeholder="Create a password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                    <p class="auth-link">Already have an account? <a href="#" id="toLoginBtn">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="dashboard hidden">
+        <!-- Admin Navbar -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">Fee Payment System - Admin</div>
+                <div class="nav-menu">
+                    <button id="navDashboard" class="nav-btn active" data-page="adminDash">Dashboard</button>
+                    <button id="navAddFee" class="nav-btn" data-page="addFee">Add Fee Record</button>
+                    <button id="navViewFees" class="nav-btn" data-page="viewFees">View Fee Records</button>
+                    <button id="navStudents" class="nav-btn" data-page="students">Registered Students</button>
+                    <button id="logoutAdminBtn" class="nav-btn logout">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Admin Dashboard Page -->
+        <div id="adminDash" class="dashboard-page active">
+            <div class="page-header">
+                <h2>Admin Dashboard</h2>
+                <p id="adminWelcome"></p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Students</div>
+                    <div class="stat-value" id="totalStudents">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Fees Pending</div>
+                    <div class="stat-value" id="totalPending">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Amount Due</div>
+                    <div class="stat-value" id="totalDue">₹0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Amount Collected</div>
+                    <div class="stat-value" id="totalCollected">₹0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Fee Record Page -->
+        <div id="addFee" class="dashboard-page">
+            <div class="page-header">
+                <h2>Add Fee Record</h2>
+            </div>
+            <div class="form-container">
+                <form id="addFeeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feeStudentName">Student Name</label>
+                            <input type="text" id="feeStudentName" required placeholder="Enter student name">
+                        </div>
+                        <div class="form-group">
+                            <label for="feeRollNumber">Roll Number</label>
+                            <input type="text" id="feeRollNumber" required placeholder="Enter roll number">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="feeClass">Class</label>
+                            <input type="text" id="feeClass" required placeholder="Enter class">
+                        </div>
+                        <div class="form-group">
+                            <label for="feeType">Fee Type</label>
+                            <select id="feeType" required>
+                                <option value="">Select fee type</option>
+                                <option value="Tuition">Tuition</option>
+                                <option value="Exam">Exam</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Hostel">Hostel</option>
+                                <option value="Library">Library</option>
+                                <option value="Lab">Lab</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amountDue">Amount Due</label>
+                            <input type="number" id="amountDue" required placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="amountPaid">Amount Paid</label>
+                            <input type="number" id="amountPaid" value="0" placeholder="0.00" step="0.01">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Fee Record</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- View Fee Records Page -->
+        <div id="viewFees" class="dashboard-page">
+            <div class="page-header">
+                <h2>View Fee Records</h2>
+                <div class="search-filter">
+                    <input type="text" id="searchFees" placeholder="Search by name or roll number...">
+                    <select id="filterStatus">
+                        <option value="">All Status</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="feesTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('feesTable', 0)">Student Name ↕</th>
+                            <th onclick="sortTable('feesTable', 1)">Roll Number ↕</th>
+                            <th onclick="sortTable('feesTable', 2)">Class ↕</th>
+                            <th onclick="sortTable('feesTable', 3)">Fee Type ↕</th>
+                            <th onclick="sortTable('feesTable', 4)">Amount Due ↕</th>
+                            <th onclick="sortTable('feesTable', 5)">Amount Paid ↕</th>
+                            <th onclick="sortTable('feesTable', 6)">Balance ↕</th>
+                            <th onclick="sortTable('feesTable', 7)">Status ↕</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feesTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Registered Students Page -->
+        <div id="students" class="dashboard-page">
+            <div class="page-header">
+                <h2>Registered Students</h2>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Roll Number</th>
+                            <th>Class</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="dashboard hidden">
+        <!-- Student Navbar -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="nav-brand">Fee Payment System - Student</div>
+                <div class="nav-menu">
+                    <button id="navStudentDash" class="nav-btn active" data-page="studentDash">Dashboard</button>
+                    <button id="navFeeDetails" class="nav-btn" data-page="feeDetails">Fee Details</button>
+                    <button id="navPayFees" class="nav-btn" data-page="payFees">Pay Fees</button>
+                    <button id="navDownloadReceipt" class="nav-btn" data-page="receipt">Download Receipt</button>
+                    <button id="navProfile" class="nav-btn" data-page="profile">Profile</button>
+                    <button id="logoutStudentBtn" class="nav-btn logout">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Student Dashboard Page -->
+        <div id="studentDash" class="dashboard-page active">
+            <div class="page-header">
+                <h2>Student Dashboard</h2>
+                <p id="studentWelcome"></p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Due</div>
+                    <div class="stat-value" id="studentTotalDue">₹0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Paid</div>
+                    <div class="stat-value" id="studentTotalPaid">₹0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Outstanding Balance</div>
+                    <div class="stat-value" id="studentBalance">₹0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Payment Status</div>
+                    <div class="stat-value" id="studentStatus">Pending</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fee Details Page -->
+        <div id="feeDetails" class="dashboard-page">
+            <div class="page-header">
+                <h2>Fee Details</h2>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fee Type</th>
+                            <th>Amount Due</th>
+                            <th>Amount Paid</th>
+                            <th>Balance</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentFeesBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pay Fees Page -->
+        <div id="payFees" class="dashboard-page">
+            <div class="page-header">
+                <h2>Pay Fees</h2>
+            </div>
+            <div class="payment-container">
+                <div class="payment-summary">
+                    <h3>Payment Summary</h3>
+                    <div class="summary-item">
+                        <span>Total Outstanding Balance:</span>
+                        <span id="paymentBalance" class="amount">₹0</span>
+                    </div>
+                </div>
+                <form id="paymentForm">
+                    <div class="form-group">
+                        <label for="paymentAmount">Payment Amount</label>
+                        <input type="number" id="paymentAmount" required placeholder="Enter amount to pay" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Net Banking">Net Banking</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Pay Now</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Receipt Page -->
+        <div id="receipt" class="dashboard-page">
+            <div class="page-header">
+                <h2>Download Fee Receipt</h2>
+            </div>
+            <div class="receipt-container" id="receiptContent">
+                <div class="receipt-header">
+                    <div class="receipt-title">FEE PAYMENT RECEIPT</div>
+                    <div class="receipt-institution">Online Fee Payment System</div>
+                </div>
+                <div class="receipt-body">
+                    <div class="receipt-section">
+                        <div class="receipt-row">
+                            <span>Student Name:</span>
+                            <span id="receiptName">-</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Roll Number:</span>
+                            <span id="receiptRoll">-</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Class:</span>
+                            <span id="receiptClass">-</span>
+                        </div>
+                    </div>
+                    <div class="receipt-section">
+                        <div class="section-title">Fee Details</div>
+                        <div id="receiptFeesList"></div>
+                    </div>
+                    <div class="receipt-section">
+                        <div class="receipt-row total">
+                            <span>Amount Due:</span>
+                            <span id="receiptAmountDue">₹0</span>
+                        </div>
+                        <div class="receipt-row total">
+                            <span>Amount Paid:</span>
+                            <span id="receiptAmountPaid">₹0</span>
+                        </div>
+                        <div class="receipt-row total">
+                            <span>Outstanding Balance:</span>
+                            <span id="receiptBalance">₹0</span>
+                        </div>
+                        <div class="receipt-row total">
+                            <span>Payment Status:</span>
+                            <span id="receiptStatus">Pending</span>
+                        </div>
+                    </div>
+                    <div class="receipt-section">
+                        <div class="receipt-row">
+                            <span>Date:</span>
+                            <span id="receiptDate">-</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="downloadReceiptBtn" class="btn btn-primary">Download/Print Receipt</button>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="dashboard-page">
+            <div class="page-header">
+                <h2>Student Profile</h2>
+            </div>
+            <div class="form-container">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" disabled placeholder="Your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileRoll">Roll Number</label>
+                        <input type="text" id="profileRoll" required placeholder="Your roll number">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileClass">Class</label>
+                        <input type="text" id="profileClass" required placeholder="Your class">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="paymentModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Payment</h3>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Payment Amount: <strong id="confirmAmount">₹0</strong></p>
+                <p>Processing payment...</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="confirmPaymentBtn" class="btn btn-primary">Confirm Payment</button>
+                <button type="button" id="cancelPaymentBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editFeeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Fee Record</h3>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editFeeForm">
+                    <div class="form-group">
+                        <label for="editAmountDue">Amount Due</label>
+                        <input type="number" id="editAmountDue" required step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAmountPaid">Amount Paid</label>
+                        <input type="number" id="editAmountPaid" required step="0.01">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="saveEditBtn" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="modal-close-btn btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
